@@ -1,1 +1,8 @@
-.venv/
+__pycache__/
+*.pyc
+.gradio/
+*.wav
+*.mp3
+LAST_DEBUG_AUDIO.wav
+venv/
+.env

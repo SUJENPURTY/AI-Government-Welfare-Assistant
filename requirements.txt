@@ -1,8 +1,48 @@
-gradio==4.44.0
+# ============================================================
+# Welfare-Voice-Agent — requirements.txt
+# Python 3.10.20 | Conda env: welfare-voice
+# GPU: NVIDIA GTX 1650 (4GB VRAM) | CTranslate2 CUDA 11.8
+# ============================================================
+#
+# STEP 1 — Install PyTorch with CUDA FIRST (before this file):
+#
+#   pip install torch==2.5.1+cu118 torchaudio==2.5.1+cu118 \
+#       --index-url https://download.pytorch.org/whl/cu118
+#
+# STEP 2 — Then install this file:
+#
+#   pip install -r requirements.txt
+#
+# STEP 3 — Verify CUDA in CTranslate2:
+#
+#   python -c "import ctranslate2; print(ctranslate2.get_cuda_device_count())"
+#   Expected output: 1
+# ============================================================
+
+# --- Web Framework & API ---
+gradio==5.44.1
+gradio_client==1.12.1
+fastapi==0.115.12
+starlette==0.41.3
+uvicorn==0.30.6
+huggingface_hub>=0.20.0
+
+# --- Speech & Audio ---
 faster-whisper==1.0.3
 gTTS==2.5.3
 soundfile==0.12.1
+
+# --- Utilities ---
 requests==2.32.3
 python-dotenv==1.0.1
-# pip install sentence-transformers faiss-cpu
 
+# --- Numerical / ML Core ---
+# NOTE: torch must be installed separately with CUDA index URL (see header)
+numpy==1.26.4
+
+# --- NLP / Embeddings ---
+sentence-transformers==3.0.1
+transformers==4.46.3
+
+# --- Vector Search ---
+faiss-cpu==1.8.0.post1
